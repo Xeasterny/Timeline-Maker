@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeline Hidupku</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #162336;
+    --cream: #F5EDD6;
+    --cream-dark: #EBE0C4;
+    --amber: #E8A838;
+    --rose: #D4697A;
+    --sage: #7DAE8C;
+    --sky: #6BA3BE;
+    --line: rgba(232,168,56,0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    position: relative;
+  }
+
+  .site-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  #title-display {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--cream);
+    cursor: pointer;
+    display: inline-block;
+    transition: opacity 0.2s;
+  }
+  #title-display:hover { opacity: 0.75; }
+
+  #title-input {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 60px);
+    font-weight: 900;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--amber);
+    color: var(--cream);
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+    outline: none;
+    display: none;
+    padding: 4px 0;
+  }
+
+  .subtitle {
+    margin-top: 12px;
+    font-size: 14px;
+    color: rgba(245,237,214,0.5);
+    font-style: italic;
+    cursor: pointer;
+  }
+  .subtitle:hover { color: rgba(245,237,214,0.8); }
+
+  #subtitle-input {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(232,168,56,0.4);
+    color: var(--cream);
+    text-align: center;
+    width: 80%;
+    max-width: 400px;
+    outline: none;
+    display: none;
+    padding: 2px 0;
+  }
+
+  .header-hint {
+    margin-top: 8px;
+    font-size: 11px;
+    color: rgba(245,237,214,0.3);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── TOOLBAR ── */
+  .toolbar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 20px 40px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .btn-primary {
+    background: var(--amber);
+    color: var(--navy);
+  }
+  .btn-primary:hover { background: #f0b840; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: rgba(245,237,214,0.1);
+    color: var(--cream);
+    border: 1px solid rgba(245,237,214,0.2);
+  }
+  .btn-secondary:hover { background: rgba(245,237,214,0.18); transform: translateY(-1px); }
+
+  .btn-rose {
+    background: var(--rose);
+    color: #fff;
+  }
+  .btn-rose:hover { background: #da7080; transform: translateY(-1px); }
+
+  /* ── TIMELINE CONTAINER ── */
+  #timeline-container {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* Central line */
+  #timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--amber) 5%, var(--amber) 95%, transparent);
+    transform: translateX(-50%);
+    opacity: 0.4;
+  }
+
+  /* ── YEAR SECTION ── */
+  .year-section {
+    margin-bottom: 8px;
+    animation: fadeUp 0.4s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .year-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .year-badge {
+    background: var(--navy-mid);
+    border: 2px solid var(--amber);
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--amber);
+    position: relative;
+    user-select: none;
+  }
+
+  .year-delete {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(212,105,122,0.15);
+    border: 1px solid rgba(212,105,122,0.4);
+    color: var(--rose);
+    cursor: pointer;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .year-delete:hover { background: var(--rose); color: #fff; }
+
+  .add-event-btn {
+    font-size: 11px;
+    padding: 6px 14px;
+    background: rgba(125,174,140,0.15);
+    border: 1px solid rgba(125,174,140,0.35);
+    color: var(--sage);
+    border-radius: 100px;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .add-event-btn:hover { background: rgba(125,174,140,0.3); }
+
+  /* ── EVENTS ── */
+  .events-list { display: flex; flex-direction: column; gap: 16px; }
+
+  .event-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    animation: fadeUp 0.35s ease;
+  }
+
+  .event-card:nth-child(odd) { flex-direction: row; }
+  .event-card:nth-child(even) { flex-direction: row-reverse; }
+
+  .event-side {
+    flex: 1;
+    padding: 0 28px;
+  }
+
+  .event-card:nth-child(odd) .event-side { text-align: right; }
+  .event-card:nth-child(even) .event-side { text-align: left; }
+
+  .event-dot-col {
+    width: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    padding-top: 14px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .event-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--navy-mid);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .cat-lahir   { background: var(--amber); box-shadow: 0 0 10px rgba(232,168,56,0.5); }
+  .cat-keluarga{ background: var(--rose); }
+  .cat-sekolah { background: var(--sky); }
+  .cat-kerja   { background: var(--sage); }
+  .cat-cinta   { background: #c97bb5; }
+  .cat-perjalanan { background: #8bc4c4; }
+  .cat-lainnya { background: rgba(245,237,214,0.5); }
+
+  .event-bubble {
+    background: var(--navy-mid);
+    border: 1px solid rgba(245,237,214,0.1);
+    border-radius: 14px;
+    padding: 14px 18px;
+    position: relative;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .event-bubble:hover { border-color: rgba(245,237,214,0.25); }
+
+  .event-cat-icon { font-size: 18px; display: block; margin-bottom: 4px; }
+
+  .event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+
+  .event-desc {
+    font-size: 12.5px;
+    color: rgba(245,237,214,0.6);
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+
+  .event-date-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--amber);
+    margin-top: 6px;
+    opacity: 0.8;
+  }
+
+  .event-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    justify-content: flex-end;
+  }
+  .event-card:nth-child(even) .event-actions { justify-content: flex-start; }
+
+  .event-action-btn {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    border: 1px solid rgba(245,237,214,0.15);
+    background: transparent;
+    color: rgba(245,237,214,0.5);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'DM Mono', monospace;
+  }
+  .event-action-btn:hover { color: var(--rose); border-color: var(--rose); }
+
+  /* ── EMPTY STATE ── */
+  .empty-timeline {
+    text-align: center;
+    padding: 80px 20px;
+    opacity: 0.5;
+  }
+  .empty-timeline .big-icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-timeline p { font-size: 14px; color: rgba(245,237,214,0.6); line-height: 1.7; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(13,27,42,0.85);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--navy-mid);
+    border: 1px solid rgba(245,237,214,0.15);
+    border-radius: 20px;
+    padding: 32px;
+    width: 100%;
+    max-width: 460px;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--amber);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(245,237,214,0.06);
+    border: 1px solid rgba(245,237,214,0.15);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--amber);
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-group select option { background: var(--navy-mid); }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .cat-option {
+    padding: 8px 4px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(245,237,214,0.15);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    background: transparent;
+    color: var(--cream);
+    font-size: 11px;
+    font-family: 'Inter', sans-serif;
+  }
+  .cat-option .icon { font-size: 20px; display: block; margin-bottom: 3px; }
+  .cat-option.selected { border-color: var(--amber); background: rgba(232,168,56,0.12); }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  /* ── YEAR MODAL YEAR INPUT ── */
+  .year-quick {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .year-chip {
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid rgba(245,237,214,0.15);
+    background: transparent;
+    color: rgba(245,237,214,0.6);
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .year-chip:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--sage);
+    color: var(--navy);
+    padding: 12px 24px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 200;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── DOWNLOAD PREVIEW ── */
+  #poster-preview {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    flex-direction: column;
+    gap: 16px;
+  }
+  #poster-preview.open { display: flex; }
+  #poster-canvas { max-width: 100%; max-height: 70vh; border-radius: 12px; }
+  .poster-btns { display: flex; gap: 12px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 11px;
+    color: rgba(245,237,214,0.2);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    #timeline-container::before { left: 18px; }
+    .event-card,
+    .event-card:nth-child(even) { flex-direction: row !important; }
+    .event-side { padding: 0 0 0 16px; }
+    .event-card:nth-child(odd) .event-side,
+    .event-card:nth-child(even) .event-side { text-align: left; }
+    .event-actions,
+    .event-card:nth-child(even) .event-actions { justify-content: flex-start; }
+    .event-dot-col { padding-top: 14px; }
+    .year-header { justify-content: flex-start; padding-left: 6px; }
+    .cat-grid { grid-template-columns: repeat(3, 1fr); }
+    .year-quick { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="site-label">✦ Perjalanan Hidup</div>
+  <div id="title-display" onclick="editTitle()" title="Klik untuk ubah nama">Hidupku</div>
+  <input type="text" id="title-input" placeholder="Nama / Judul timeline..." maxlength="40"
+    onblur="saveTitle()" onkeydown="if(event.key==='Enter')saveTitle()">
+  <div class="subtitle" id="subtitle-display" onclick="editSubtitle()" title="Klik untuk ubah deskripsi">
+    Klik untuk tambah deskripsi singkat...
+  </div>
+  <input type="text" id="subtitle-input" placeholder="Deskripsi singkat..." maxlength="80"
+    onblur="saveSubtitle()" onkeydown="if(event.key==='Enter')saveSubtitle()">
+  <div class="header-hint">✎ klik judul untuk mengedit</div>
+</header>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <button class="btn btn-primary" onclick="openYearModal()">＋ Tambah Tahun</button>
+  <button class="btn btn-secondary" onclick="sortTimeline()">⇅ Urutkan</button>
+  <button class="btn btn-secondary" onclick="shareTimeline()">⤴ Bagikan</button>
+  <button class="btn btn-rose" onclick="downloadPoster()">↓ Download Poster</button>
+</div>
+
+<!-- TIMELINE -->
+<div id="timeline-container">
+  <div id="timeline" style="position:relative;z-index:1;"></div>
+  <div class="empty-timeline" id="empty-state">
+    <div class="big-icon">📖</div>
+    <p>Timeline hidupmu masih kosong.<br>Mulai dengan menambahkan tahun pertama.</p>
+  </div>
+</div>
+
+<footer>dibuat dengan ❤ oleh @xeastrny · timeline hidupmu</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ── YEAR MODAL ── -->
+<div class="modal-overlay" id="year-modal">
+  <div class="modal">
+    <h3>Tambah Tahun</h3>
+    <div class="form-group">
+      <label>Tahun</label>
+      <input type="number" id="year-input" placeholder="cth: 2005" min="1900" max="2099">
+    </div>
+    <div class="year-quick" id="year-quick-chips"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('year-modal')">Batal</button>
+      <button class="btn btn-primary" onclick="addYear()">Tambah Tahun</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── EVENT MODAL ── -->
+<div class="modal-overlay" id="event-modal">
+  <div class="modal">
+    <h3 id="event-modal-title">Tambah Kejadian</h3>
+    <div class="form-group">
+      <label>Kategori</label>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+    <div class="form-group">
+      <label>Judul Kejadian</label>
+      <input type="text" id="event-title-input" placeholder="cth: Masuk SD, Lulus kuliah, Menikah...">
+    </div>
+    <div class="form-group">
+      <label>Tanggal / Bulan (opsional)</label>
+      <input type="text" id="event-date-input" placeholder="cth: 14 Februari, Maret">
+    </div>
+    <div class="form-group">
+      <label>Cerita Singkat</label>
+      <textarea id="event-desc-input" placeholder="Ceritakan momen ini..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('event-modal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveEvent()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- POSTER PREVIEW -->
+<div id="poster-preview">
+  <canvas id="poster-canvas"></canvas>
+  <div class="poster-btns">
+    <button class="btn btn-primary" onclick="downloadPosterFile()">⬇ Download PNG</button>
+    <button class="btn btn-secondary" onclick="closePoster()">✕ Tutup</button>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   DATA
+════════════════════════════════════════ */
+const CATEGORIES = [
+  { id:'lahir',      icon:'🌟', label:'Kelahiran' },
+  { id:'keluarga',   icon:'👨‍👩‍👧', label:'Keluarga'  },
+  { id:'sekolah',    icon:'📚', label:'Pendidikan'},
+  { id:'kerja',      icon:'💼', label:'Karir'     },
+  { id:'cinta',      icon:'❤️',  label:'Cinta'     },
+  { id:'perjalanan', icon:'✈️',  label:'Perjalanan'},
+  { id:'prestasi',   icon:'🏆', label:'Prestasi'  },
+  { id:'lainnya',    icon:'✨', label:'Lainnya'   },
+];
+
+let data = { title:'Hidupku', subtitle:'', years: {} };
+let editingEventKey = null; // {yearId, eventIdx}
+let activeYearForEvent = null;
+let selectedCat = 'lainnya';
+
+/* ════════════════════════════════════════
+   LOAD / SAVE
+════════════════════════════════════════ */
+function loadData() {
+  const raw = localStorage.getItem('timeline_hidup');
+  if (raw) {
+    try { data = JSON.parse(raw); } catch(e) {}
+  }
+  // Load from URL hash
+  const hash = location.hash.slice(1);
+  if (hash) {
+    try {
+      const decoded = JSON.parse(atob(hash));
+      if (decoded.years) { data = decoded; }
+    } catch(e) {}
+  }
+}
+
+function saveData() {
+  localStorage.setItem('timeline_hidup', JSON.stringify(data));
+}
+
+/* ════════════════════════════════════════
+   RENDER
+════════════════════════════════════════ */
+function render() {
+  const tl = document.getElementById('timeline');
+  const empty = document.getElementById('empty-state');
+  const yearIds = Object.keys(data.years).sort((a,b)=>+a - +b);
+
+  document.getElementById('title-display').textContent = data.title || 'Hidupku';
+  const sub = document.getElementById('subtitle-display');
+  sub.textContent = data.subtitle || 'Klik untuk tambah deskripsi singkat...';
+  sub.style.opacity = data.subtitle ? '0.7' : '0.4';
+
+  if (yearIds.length === 0) {
+    tl.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  tl.innerHTML = yearIds.map(yr => renderYear(yr)).join('');
+}
+
+function renderYear(yr) {
+  const events = data.years[yr] || [];
+  return `
+  <div class="year-section" id="yr-${yr}">
+    <div class="year-header">
+      <button class="year-delete" onclick="deleteYear('${yr}')" title="Hapus tahun">✕</button>
+      <div class="year-badge">${yr}</div>
+      <button class="add-event-btn" onclick="openEventModal('${yr}')">+ Kejadian</button>
+    </div>
+    <div class="events-list">
+      ${events.length === 0
+        ? `<p style="text-align:center;font-size:12px;color:rgba(245,237,214,0.3);padding:12px 0 24px">Belum ada kejadian di tahun ini.</p>`
+        : events.map((e,i) => renderEvent(yr, e, i)).join('')}
+    </div>
+  </div>`;
+}
+
+function renderEvent(yr, ev, idx) {
+  const cat = CATEGORIES.find(c=>c.id===ev.cat) || CATEGORIES[7];
+  return `
+  <div class="event-card">
+    <div class="event-side">
+      <div class="event-bubble" onclick="openEditEvent('${yr}',${idx})">
+        <span class="event-cat-icon">${cat.icon}</span>
+        <div class="event-title">${ev.title}</div>
+        ${ev.date ? `<div class="event-date-label">📅 ${ev.date}</div>` : ''}
+        ${ev.desc ? `<div class="event-desc">${ev.desc}</div>` : ''}
+        <div class="event-actions">
+          <button class="event-action-btn" onclick="event.stopPropagation();deleteEvent('${yr}',${idx})">hapus</button>
+        </div>
+      </div>
+    </div>
+    <div class="event-dot-col">
+      <div class="event-dot cat-${ev.cat || 'lainnya'}"></div>
+    </div>
+    <div class="event-side"></div>
+  </div>`;
+}
+
+/* ════════════════════════════════════════
+   TITLE / SUBTITLE EDITING
+════════════════════════════════════════ */
+function editTitle() {
+  const d = document.getElementById('title-display');
+  const i = document.getElementById('title-input');
+  d.style.display='none'; i.style.display='inline-block';
+  i.value = data.title; i.focus(); i.select();
+}
+function saveTitle() {
+  const i = document.getElementById('title-input');
+  data.title = i.value.trim() || 'Hidupku';
+  document.getElementById('title-display').style.display='inline-block';
+  i.style.display='none';
+  saveData(); render();
+}
+function editSubtitle() {
+  const d = document.getElementById('subtitle-display');
+  const i = document.getElementById('subtitle-input');
+  d.style.display='none'; i.style.display='inline-block';
+  i.value = data.subtitle; i.focus();
+}
+function saveSubtitle() {
+  const i = document.getElementById('subtitle-input');
+  data.subtitle = i.value.trim();
+  document.getElementById('subtitle-display').style.display='block';
+  i.style.display='none';
+  saveData(); render();
+}
+
+/* ════════════════════════════════════════
+   YEAR MODAL
+════════════════════════════════════════ */
+function openYearModal() {
+  const currentYear = new Date().getFullYear();
+  const chips = document.getElementById('year-quick-chips');
+  chips.innerHTML = '';
+  for (let y = currentYear; y >= currentYear - 9; y--) {
+    const btn = document.createElement('button');
+    btn.className = 'year-chip';
+    btn.textContent = y;
+    btn.onclick = () => { document.getElementById('year-input').value = y; addYear(); };
+    chips.appendChild(btn);
+  }
+  document.getElementById('year-input').value = '';
+  openModal('year-modal');
+  setTimeout(() => document.getElementById('year-input').focus(), 100);
+}
+
+function addYear() {
+  const val = document.getElementById('year-input').value.trim();
+  const yr = parseInt(val);
+  if (!yr || yr < 1900 || yr > 2099) { showToast('Masukkan tahun yang valid (1900–2099)'); return; }
+  if (data.years[yr] !== undefined) { showToast('Tahun ' + yr + ' sudah ada!'); return; }
+  data.years[yr] = [];
+  saveData(); render(); closeModal('year-modal');
+  showToast('Tahun ' + yr + ' ditambahkan!');
+  setTimeout(() => { const el = document.getElementById('yr-'+yr); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 200);
+}
+
+/* ════════════════════════════════════════
+   EVENT MODAL
+════════════════════════════════════════ */
+function buildCatGrid(selected) {
+  const grid = document.getElementById('cat-grid');
+  grid.innerHTML = CATEGORIES.map(c => `
+    <button class="cat-option ${c.id===selected?'selected':''}" data-cat="${c.id}" onclick="selectCat('${c.id}')">
+      <span class="icon">${c.icon}</span>${c.label}
+    </button>`).join('');
+}
+
+function selectCat(id) {
+  selectedCat = id;
+  document.querySelectorAll('.cat-option').forEach(el => {
+    el.classList.toggle('selected', el.dataset.cat === id);
+  });
+}
+
+function openEventModal(yr) {
+  activeYearForEvent = yr;
+  editingEventKey = null;
+  selectedCat = 'lainnya';
+  document.getElementById('event-modal-title').textContent = 'Tambah Kejadian — ' + yr;
+  document.getElementById('event-title-input').value = '';
+  document.getElementById('event-date-input').value = '';
+  document.getElementById('event-desc-input').value = '';
+  buildCatGrid('lainnya');
+  openModal('event-modal');
+  setTimeout(() => document.getElementById('event-title-input').focus(), 100);
+}
+
+function openEditEvent(yr, idx) {
+  const ev = data.years[yr][idx];
+  activeYearForEvent = yr;
+  editingEventKey = { yr, idx };
+  selectedCat = ev.cat || 'lainnya';
+  document.getElementById('event-modal-title').textContent = 'Edit Kejadian — ' + yr;
+  document.getElementById('event-title-input').value = ev.title;
+  document.getElementById('event-date-input').value = ev.date || '';
+  document.getElementById('event-desc-input').value = ev.desc || '';
+  buildCatGrid(selectedCat);
+  openModal('event-modal');
+}
+
+function saveEvent() {
+  const title = document.getElementById('event-title-input').value.trim();
+  if (!title) { showToast('Judul kejadian tidak boleh kosong'); return; }
+  const ev = {
+    cat: selectedCat,
+    title,
+    date: document.getElementById('event-date-input').value.trim(),
+    desc: document.getElementById('event-desc-input').value.trim(),
+  };
+  if (editingEventKey) {
+    data.years[editingEventKey.yr][editingEventKey.idx] = ev;
+    showToast('Kejadian diperbarui!');
+  } else {
+    data.years[activeYearForEvent].push(ev);
+    showToast('Kejadian ditambahkan!');
+  }
+  saveData(); render(); closeModal('event-modal');
+}
+
+/* ════════════════════════════════════════
+   DELETE
+════════════════════════════════════════ */
+function deleteYear(yr) {
+  const count = (data.years[yr]||[]).length;
+  const msg = count > 0 ? `Hapus tahun ${yr} beserta ${count} kejadian?` : `Hapus tahun ${yr}?`;
+  if (!confirm(msg)) return;
+  delete data.years[yr];
+  saveData(); render(); showToast('Tahun ' + yr + ' dihapus');
+}
+
+function deleteEvent(yr, idx) {
+  if (!confirm('Hapus kejadian ini?')) return;
+  data.years[yr].splice(idx, 1);
+  saveData(); render(); showToast('Kejadian dihapus');
+}
+
+/* ════════════════════════════════════════
+   SORT
+════════════════════════════════════════ */
+function sortTimeline() {
+  const yearIds = Object.keys(data.years);
+  const sorted = yearIds.sort((a,b)=>+a - +b);
+  const newYears = {};
+  sorted.forEach(y => newYears[y] = data.years[y]);
+  data.years = newYears;
+  saveData(); render(); showToast('Timeline diurutkan dari awal');
+}
+
+/* ════════════════════════════════════════
+   SHARE
+════════════════════════════════════════ */
+function shareTimeline() {
+  const encoded = btoa(JSON.stringify(data));
+  const url = location.origin + location.pathname + '#' + encoded;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => showToast('Link disalin! Bagikan ke teman ✓'));
+  } else {
+    prompt('Salin link ini:', url);
+  }
+}
+
+/* ════════════════════════════════════════
+   DOWNLOAD POSTER
+════════════════════════════════════════ */
+async function downloadPoster() {
+  showToast('Membuat poster...');
+  const canvas = document.getElementById('poster-canvas');
+  const yearIds = Object.keys(data.years).sort((a,b)=>+a-+b);
+
+  const W = 800;
+  const PADDING = 48;
+  const LINE_X = W / 2;
+
+  // Calculate height
+  let totalH = 180; // header
+  yearIds.forEach(yr => {
+    totalH += 60;
+    const evs = data.years[yr] || [];
+    totalH += Math.max(evs.length, 1) * 90 + 16;
+  });
+  totalH += 60;
+
+  canvas.width = W;
+  canvas.height = totalH;
+
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  const bg = ctx.createLinearGradient(0,0,0,totalH);
+  bg.addColorStop(0,'#0D1B2A'); bg.addColorStop(1,'#162336');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,W,totalH);
+
+  // Draw vertical line
+  const lg = ctx.createLinearGradient(0,100,0,totalH-60);
+  lg.addColorStop(0,'rgba(232,168,56,0)');
+  lg.addColorStop(0.05,'rgba(232,168,56,0.5)');
+  lg.addColorStop(0.95,'rgba(232,168,56,0.5)');
+  lg.addColorStop(1,'rgba(232,168,56,0)');
+  ctx.strokeStyle = lg; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(LINE_X,100); ctx.lineTo(LINE_X,totalH-60); ctx.stroke();
+
+  // Header
+  ctx.fillStyle = '#E8A838';
+  ctx.font = '500 13px "DM Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('✦ PERJALANAN HIDUP', W/2, 52);
+
+  ctx.fillStyle = '#F5EDD6';
+  ctx.font = 'bold 52px "Playfair Display", serif';
+  ctx.fillText(data.title || 'Hidupku', W/2, 112);
+
+  if (data.subtitle) {
+    ctx.fillStyle = 'rgba(245,237,214,0.55)';
+    ctx.font = 'italic 15px "Playfair Display", serif';
+    ctx.fillText(data.subtitle, W/2, 140);
+  }
+
+  let y = 175;
+
+  yearIds.forEach((yr, yi) => {
+    y += 16;
+    // Year badge
+    const badgeW = 100; const badgeH = 36;
+    const bx = W/2 - badgeW/2; const by = y;
+    ctx.strokeStyle = '#E8A838'; ctx.lineWidth = 2;
+    roundRect(ctx, bx, by, badgeW, badgeH, 8, false, true);
+    ctx.fillStyle = '#E8A838';
+    ctx.font = '500 17px "DM Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(yr, W/2, by + 24);
+    y += badgeH + 20;
+
+    const evs = data.years[yr] || [];
+    if (evs.length === 0) { y += 16; return; }
+
+    evs.forEach((ev, ei) => {
+      const cat = CATEGORIES.find(c=>c.id===ev.cat)||CATEGORIES[7];
+      const isLeft = ei % 2 === 0;
+      const bubbleW = 300; const bubbleH = 70;
+      const bubX = isLeft ? PADDING : W - PADDING - bubbleW;
+
+      // Bubble
+      ctx.fillStyle = 'rgba(22,35,54,0.95)';
+      ctx.strokeStyle = 'rgba(245,237,214,0.12)'; ctx.lineWidth = 1;
+      roundRect(ctx, bubX, y, bubbleW, bubbleH, 12, true, true);
+
+      // Icon + title
+      ctx.font = '18px serif';
+      ctx.textAlign = isLeft ? 'left' : 'left';
+      ctx.fillText(cat.icon, bubX + 14, y + 26);
+
+      ctx.fillStyle = '#F5EDD6';
+      ctx.font = 'bold 14px "Playfair Display", serif';
+      const titleX = bubX + 40;
+      ctx.textAlign = 'left';
+      const titleText = ev.title.length > 30 ? ev.title.slice(0,28)+'…' : ev.title;
+      ctx.fillText(titleText, titleX, y + 26);
+
+      if (ev.date) {
+        ctx.fillStyle = '#E8A838'; ctx.font = '400 11px monospace';
+        ctx.fillText('📅 '+ev.date, titleX, y + 44);
+      }
+      if (ev.desc) {
+        ctx.fillStyle = 'rgba(245,237,214,0.55)'; ctx.font = '400 11px sans-serif';
+        const descText = ev.desc.length > 48 ? ev.desc.slice(0,46)+'…' : ev.desc;
+        ctx.fillText(descText, titleX, y + (ev.date ? 60 : 46));
+      }
+
+      // Dot on line
+      const dotColors = {
+        lahir:'#E8A838', keluarga:'#D4697A', sekolah:'#6BA3BE',
+        kerja:'#7DAE8C', cinta:'#c97bb5', perjalanan:'#8bc4c4',
+        prestasi:'#f0c040', lainnya:'rgba(245,237,214,0.5)'
+      };
+      ctx.beginPath();
+      ctx.arc(LINE_X, y + bubbleH/2, 7, 0, Math.PI*2);
+      ctx.fillStyle = dotColors[ev.cat] || dotColors.lainnya;
+      ctx.fill();
+
+      y += bubbleH + 16;
+    });
+  });
+
+  // Footer
+  ctx.fillStyle = 'rgba(245,237,214,0.2)';
+  ctx.font = '400 11px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('timeline hidupku · dibuat dengan ❤', W/2, totalH - 20);
+
+  document.getElementById('poster-preview').classList.add('open');
+}
+
+function roundRect(ctx, x,y,w,h,r, fill, stroke) {
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y);
+  ctx.arcTo(x+w,y,x+w,y+r,r); ctx.lineTo(x+w,y+h-r);
+  ctx.arcTo(x+w,y+h,x+w-r,y+h,r); ctx.lineTo(x+r,y+h);
+  ctx.arcTo(x,y+h,x,y+h-r,r); ctx.lineTo(x,y+r);
+  ctx.arcTo(x,y,x+r,y,r); ctx.closePath();
+  if (fill) ctx.fill();
+  if (stroke) ctx.stroke();
+}
+
+function downloadPosterFile() {
+  const canvas = document.getElementById('poster-canvas');
+  const link = document.createElement('a');
+  link.download = (data.title || 'timeline') + '-poster.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast('Poster diunduh!');
+}
+
+function closePoster() {
+  document.getElementById('poster-preview').classList.remove('open');
+}
+
+/* ════════════════════════════════════════
+   UTILITIES
+════════════════════════════════════════ */
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(ov => {
+  ov.addEventListener('click', e => { if(e.target===ov) closeModal(ov.id); });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') {
+    closeModal('year-modal'); closeModal('event-modal'); closePoster();
+  }
+  if (e.key==='Enter' && document.getElementById('event-modal').classList.contains('open')) {
+    const active = document.activeElement;
+    if (active && active.tagName!=='TEXTAREA') saveEvent();
+  }
+});
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ════════════════════════════════════════
+   INIT
+════════════════════════════════════════ */
+loadData();
+render();
+</script>
+</body>
+</html>
